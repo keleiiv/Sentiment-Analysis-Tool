@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis Tool</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            text-align: center;
+        }
+        textarea {
+            width: 80%;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 10px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        #results {
+            margin-top: 20px;
+            padding: 20px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Sentiment Analysis Tool</h1>
+    <p>Enter any text below to analyze its sentiment.</p>
+    <textarea id="inputText" rows="5" cols="50"></textarea>
+    <br>
+    <button onclick="analyzeText()">Analyze Sentiment</button>
+
+    <div id="results">
+        <h2 id="resultHeading"></h2>
+        <p id="polarityResult"></p>
+        <p id="subjectivityResult"></p>
+    </div>
+
+    <script>
+        async function analyzeText() {
+            const inputText = document.getElementById('inputText').value;
+            
+            // Check for empty input.
+            if (inputText.trim() === '') {
+                alert('Please enter some text to analyze.');
+                return;
+            }
+
+            // Send the text to the Flask backend using the fetch API.
+            // The URL '/analyze' matches the @app.route("/analyze") in app.py.
+            const response = await fetch('/analyze', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ text: inputText }),
+            });
+
+            // Parse the JSON response from the backend.
+            const result = await response.json();
+
+            // Display the results on the web page.
+            document.getElementById('resultHeading').innerText = 'Sentiment: ' + result.sentiment;
+            document.getElementById('polarityResult').innerText = 'Polarity Score: ' + result.polarity.toFixed(2);
+            document.getElementById('subjectivityResult').innerText = 'Subjectivity Score: ' + result.subjectivity.toFixed(2);
+        }
+    </script>
+</body>
+</html>
