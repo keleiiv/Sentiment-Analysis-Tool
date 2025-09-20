@@ -85,8 +85,8 @@ The backend provides the following API endpoint for sentiment analysis:
 
 **Arya Patil**
 
-  * [Link to LinkedIn Profile](https://www.google.com/search?q=https://www.linkedin.com/in/arya-patil-11aug)
-  * [Link to GitHub Profile](https://www.google.com/search?q=https://www.github.com/keleiiv)
+  * [Link to LinkedIn Profile](https://www.linkedin.com/in/arya-patil-11aug/)
+  * [Link to GitHub Profile](https://www.github.com/keleiiv)
 
 -----
 
